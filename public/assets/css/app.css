@@ -1,0 +1,190 @@
+:root {
+    --sms-navy-950: #0b1b33;
+    --sms-navy-900: #102a4c;
+    --sms-navy-800: #173a66;
+    --sms-navy-700: #1e4b82;
+    --sms-navy-100: #e8eef6;
+    --sms-bg: #f3f5f9;
+    --sms-surface: #ffffff;
+    --sms-border: #dce3ec;
+    --sms-text: #1c2735;
+    --sms-muted: #5c6b7e;
+    --sms-success: #157347;
+    --sms-danger: #c92a2a;
+    --sms-warning: #d97706;
+    --sms-sidebar-width: 260px;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--sms-bg);
+    color: var(--sms-text);
+    font-size: 0.925rem;
+}
+
+.sms-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sms-sidebar {
+    width: var(--sms-sidebar-width);
+    background: linear-gradient(180deg, var(--sms-navy-950) 0%, var(--sms-navy-900) 100%);
+    color: #e6edf7;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sms-sidebar-brand {
+    padding: 1rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sms-nav-section {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8ea7c7;
+    padding: 0.9rem 1.15rem 0.35rem;
+    font-weight: 600;
+}
+
+.sms-sidebar .nav-link {
+    color: #d6e2f2;
+    padding: 0.55rem 1.15rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    border-left: 3px solid transparent;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sms-sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.sms-sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border-left-color: #4dabf7;
+    font-weight: 600;
+}
+
+.sms-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sms-topbar {
+    background-color: var(--sms-surface);
+    border-bottom: 1px solid var(--sms-border);
+    padding: 0.65rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sms-content {
+    padding: 1.25rem 1.5rem 2rem;
+    flex: 1;
+}
+
+.sms-card {
+    background-color: var(--sms-surface);
+    border: 1px solid var(--sms-border);
+    border-radius: 0.55rem;
+    box-shadow: 0 1px 2px rgba(16, 42, 76, 0.04);
+}
+
+.sms-card-header {
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--sms-border);
+    font-weight: 600;
+    color: var(--sms-navy-900);
+    background-color: #fafbfd;
+    border-top-left-radius: 0.55rem;
+    border-top-right-radius: 0.55rem;
+}
+
+.sms-stat-card {
+    border-left: 4px solid var(--sms-navy-700);
+}
+
+.sms-stat-card.success { border-left-color: var(--sms-success); }
+.sms-stat-card.danger { border-left-color: var(--sms-danger); }
+.sms-stat-card.warning { border-left-color: var(--sms-warning); }
+
+.btn-navy {
+    background-color: var(--sms-navy-800);
+    border-color: var(--sms-navy-800);
+    color: #ffffff;
+}
+
+.btn-navy:hover, .btn-navy:focus {
+    background-color: var(--sms-navy-900);
+    border-color: var(--sms-navy-900);
+    color: #ffffff;
+}
+
+.table > thead > tr > th {
+    background-color: #f4f7fb;
+    color: var(--sms-navy-900);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--sms-border);
+}
+
+.sms-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.sms-status-pill.online {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+.sms-status-pill.offline {
+    background-color: #fce8e6;
+    color: #c5221f;
+}
+
+@media (max-width: 991.98px) {
+    .sms-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1045;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease-in-out;
+    }
+    .sms-sidebar.show {
+        transform: translateX(0);
+    }
+}
+
+@media print {
+    .sms-sidebar, .sms-topbar, .no-print {
+        display: none !important;
+    }
+    .sms-content {
+        padding: 0 !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}
